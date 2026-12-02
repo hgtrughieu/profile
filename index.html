@@ -4,18 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#050505">
-  <title>hgtrughieu</title>
+  
+  <title>Hoàng Trung Hiếu | Developer</title>
 
+  <!-- META TAGS CHO FACEBOOK / DISCORD -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hgtrughieu.github.io/profile/">
-  <meta property="og:title" content="hgtrughieu">
-  <meta property="og:image" content="https://i.ibb.co/GQrkq4b7/avt.jpg?v=5">
-  <meta property="og:image:secure_url" content="https://i.ibb.co/GQrkq4b7/avt.jpg?v=5">
-  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:title" content="Hoàng Trung Hiếu | Developer">
+  <meta property="og:description" content="Just a Young Normal Dev - Python & Vibe Coding">
+  
+  <!-- Thay link ảnh i.ibb.co của bạn vào đây nếu muốn đổi avatar hiển thị khi share link -->
+  <meta property="og:image" content="https://i.ibb.co/GQrkq4b7/avt.jpg">
+  <meta property="og:image:secure_url" content="https://i.ibb.co/GQrkq4b7/avt.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="hgtrughieu">
-  <meta name="twitter:image" content="https://i.ibb.co/GQrkq4b7/avt.jpg?v=5">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hoàng Trung Hiếu | Developer">
+  <meta name="twitter:description" content="Just a Young Normal Dev - Python & Vibe Coding">
+  <meta name="twitter:image" content="https://i.ibb.co/GQrkq4b7/avt.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,7 +120,8 @@
             <button class="copy-btn zoom-qr-btn" id="openQrBtn" type="button">Phóng to mã QR ↗</button>
           </div>
           <button class="qr-thumb" id="qrThumb" type="button" title="Bấm để phóng to mã QR">
-            <img id="payQr" src="assets/qr.jpg?v=4" alt="QR thanh toán">
+            <!-- Đã sửa thành qr.png theo đúng file của bạn -->
+            <img id="payQr" src="assets/qr.png" alt="QR thanh toán">
           </button>
         </div>
       </section>
@@ -134,6 +142,10 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Thẻ Audio phát nhạc (Trỏ đúng vào file wedj.mp4) -->
+  <audio id="bgMusic" src="assets/wedj.mp4" loop></audio>
+
   <script src="script.js"></script>
 </body>
 </html>
