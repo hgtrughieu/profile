@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a110b">
+  <meta name="description" content="2sizme — Developer Profile">
+  <title>2sizme — Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated background layer (supports custom GIF/video in CONFIG.bgMedia + built-in liquid spring-green motion) -->
+  <div class="bg-scene" id="bgScene" aria-hidden="true">
+    <img id="bgImage" class="bg-media" alt="" hidden>
+    <video id="bgVideo" class="bg-media" autoplay muted loop playsinline preload="auto" hidden></video>
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+    <div class="bg-blob blob-4"></div>
+    <div class="bg-scrim"></div>
+    <div class="sun-haze"></div>
+    <div class="motes" id="motes"></div>
+  </div>
+
+  <div class="dossier-layout">
+    <!-- Left Sidebar: Liquid Glass Profile Card -->
+    <aside class="dossier-sidebar">
+      <div class="glass-panel profile-card">
+        <div class="avatar-block">
+          <div class="avatar-frame">
+            <img id="avatar" src="https://i.ibb.co/wFTqPhFf/avt.jpg" alt="2sizme" class="avatar-img">
+          </div>
+        </div>
+
+        <div class="identity-block">
+          <h1 class="profile-name" id="name">2sizme</h1>
+          <p class="profile-handle" id="username">@2sizme</p>
+          <p class="profile-role"><span id="typing"></span><span class="caret">|</span></p>
+        </div>
+
+        <p class="bio-statement" id="bio">Just a Young Normal Dev</p>
+
+        <div class="dossier-details">
+          <div class="dossier-item">
+            <span class="lbl">STACK</span>
+            <span class="val mono" id="stackInline">C++ · Vibe Coding</span>
+          </div>
+          <div class="dossier-item">
+            <span class="lbl">ĐỊA ĐIỂM</span>
+            <span class="val" id="location">Việt Nam</span>
+          </div>
+          <div class="dossier-item">
+            <span class="lbl">TRẠNG THÁI</span>
+            <span class="val status-green"><i class="status-dot"></i>Available</span>
+          </div>
+          <div class="dossier-item">
+            <span class="lbl">GIỜ</span>
+            <span class="val mono" id="localTime">--:--</span>
+          </div>
+        </div>
+
+        <!-- Compact Music Player -->
+        <div class="music" id="musicBox">
+          <div class="music-art" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </div>
+          <div class="music-info">
+            <strong id="songTitle">Love Like You</strong>
+            <small id="songArtist">Steven Universe</small>
+            <div class="progress" id="progressWrap" title="Tua bài hát"><i id="progressBar"></i></div>
+          </div>
+          <div class="music-controls">
+            <div class="volume-wrap" id="volumeWrap">
+              <button class="vol-btn" id="volBtn" type="button" aria-label="Bật / Tắt tiếng" title="Âm lượng">🔊</button>
+              <input type="range" id="volSlider" min="0" max="1" step="0.02" value="0.75" aria-label="Âm lượng">
+            </div>
+            <button class="play-btn" id="playBtn" type="button" aria-label="Phát / Tạm dừng">▶</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Main Panel: Dossier Sheets -->
+    <main class="dossier-main">
+      <section class="glass-panel section-card">
+        <span class="section-meta">01 · CONTACT</span>
+        <h2 class="section-title">Thông tin liên hệ</h2>
+        <div class="projects-grid" id="socials"></div>
+      </section>
+
+      <section class="glass-panel section-card">
+        <span class="section-meta">02 · PAYMENT</span>
+        <h2 class="section-title">Thông tin thanh toán</h2>
+        <div class="payment-card">
+          <div class="payment-info">
+            <span class="pay-bank" id="payBank">QR Thanh Toán</span>
+            <strong class="pay-owner" id="payOwner">TO ANH TU</strong>
+            <div class="pay-acc-row" id="payAccRow" hidden>
+              <code class="pay-acc" id="payAccount"></code>
+              <button class="copy-btn" id="copyAccBtn" type="button">Copy STK</button>
+            </div>
+            <small class="pay-note" id="payNote">QR nhận tiền từ mọi ứng dụng chuyển tiền</small>
+            <button class="copy-btn zoom-qr-btn" id="openQrBtn" type="button">Phóng to mã QR ↗</button>
+          </div>
+          <button class="qr-thumb" id="qrThumb" type="button" title="Bấm để phóng to mã QR" aria-label="Phóng to mã QR">
+            <img id="payQr" src="assets/qr.jpg?v=4" alt="QR thanh toán TO ANH TU">
+          </button>
+        </div>
+      </section>
+
+      <footer class="dossier-footer">
+        <span>© <span id="year"></span> <span id="footerName">2sizme</span></span>
+        <button class="footer-share" id="shareBtn" type="button">Copy link ↗</button>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal" id="qrModal" aria-hidden="true">
+    <div class="glass-panel modal-box">
+      <img id="modalQr" alt="Mã QR thanh toán">
+      <p id="modalCaption"></p>
+      <button class="close-btn" id="closeModal" type="button">Đóng</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
