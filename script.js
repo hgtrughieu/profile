@@ -10,8 +10,6 @@ const CONFIG = {
   location: "VietNamese",
   roles: ["Python", "Vibe Coding"],
   skills: ["Python", "Vibe Coding"],
-  /* Ảnh động (.gif/.webp) hoặc video (.mp4/.webm) làm nền sau lớp kính.
-     Để trống sẽ dùng nền ánh sáng xanh non chuyển động tích hợp sẵn. */
   bgMedia: "assets/bg.mp4",
   socials: [
     { icon: "◈", name: "Discord", desc: "Nhắn tin trực tiếp qua Discord", url: "https://discord.com/users/1319324532628131840" },
@@ -37,9 +35,9 @@ const CONFIG = {
     file: "assets/wedj.mp4"
   },
   payment: {
-    bank: "",              // Mã ngân hàng VietQR nếu không dùng qrImage
+    bank: "",
     bankName: "QR Thanh Toán",
-    account: "",           // Điền STK vào đây nếu muốn hiện thêm nút Copy STK
+    account: "",
     owner: "Hoàng Trung Hiếu",
     note: "QR nhận tiền từ mọi ứng dụng chuyển tiền",
     qrImage: "assets/qr.png?v=4"
@@ -56,7 +54,7 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
 }
 
-/* Optional custom animated background (GIF / WebP / MP4 / WebM) */
+/* Optional custom animated background */
 if (CONFIG.bgMedia) {
   const bgScene = document.getElementById("bgScene");
   const isVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(CONFIG.bgMedia);
@@ -73,7 +71,7 @@ if (CONFIG.bgMedia) {
   bgScene.classList.add("has-media");
 }
 
-/* 10 gentle floating meadow motes (pure CSS GPU animation, zero JS loop) */
+/* Floating motes */
 const motesBox = document.getElementById("motes");
 if (motesBox && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const frag = document.createDocumentFragment();
@@ -226,7 +224,9 @@ document.getElementById("shareBtn").onclick = async () => {
   } catch {}
 };
 
-/* Music player (default volume = 3/4) */
+/* =========================================
+   MUSIC PLAYER & MUTED AUTOPLAY TRICK
+========================================= */
 const DEFAULT_VOLUME = 0.75;
 let audio = null;
 const playBtn = document.getElementById("playBtn");
@@ -248,49 +248,58 @@ if (CONFIG.song.file) {
   audio = new Audio(CONFIG.song.file);
   audio.loop = true;
   audio.volume = DEFAULT_VOLUME;
-  setVolUI(DEFAULT_VOLUME);
+  
+  // MẸO AUTOPLAY: Bắt đầu ở trạng thái CÂM (Muted) để trình duyệt cho phép phát
+  audio.muted = true; 
+  setVolUI(0); // Hiển thị UI đang tắt tiếng
 
+  // Cố gắng phát nhạc ngay lập tức (Lúc này trình duyệt CHO PHÉP vì đang muted)
+  audio.play().then(() => {
+    // Nếu phát thành công, cập nhật UI thành nút Pause
+    playBtn.textContent = "❚❚";
+    musicArt.classList.add("playing");
+    musicBox.classList.add("playing", "has-played");
+  }).catch((e) => {
+    console.log("Trình duyệt chặn autoplay hoàn toàn:", e);
+  });
+
+  // Lắng nghe tương tác đầu tiên của người dùng để MỞ ÂM THANH
+  const unmuteOnInteraction = () => {
+    if (audio.muted) {
+      audio.muted = false; // Bật tiếng
+      setVolUI(DEFAULT_VOLUME); // Cập nhật thanh trượt âm lượng
+    }
+    // Phát xong thì gỡ bỏ các sự kiện để không bị lặp lại
+    document.removeEventListener("click", unmuteOnInteraction);
+    document.removeEventListener("touchstart", unmuteOnInteraction);
+    document.removeEventListener("scroll", unmuteOnInteraction);
+    document.removeEventListener("keydown", unmuteOnInteraction);
+  };
+
+  // Gắn sự kiện vào toàn bộ trang web
+  document.addEventListener("click", unmuteOnInteraction);
+  document.addEventListener("touchstart", unmuteOnInteraction);
+  document.addEventListener("scroll", unmuteOnInteraction);
+  document.addEventListener("keydown", unmuteOnInteraction);
+
+  // Xử lý thanh tiến trình
   audio.addEventListener("timeupdate", () => {
     if (audio.duration) {
       progressBar.style.width = (audio.currentTime / audio.duration) * 100 + "%";
     }
   });
+  
   audio.onplay = () => {
     playBtn.textContent = "❚❚";
     musicArt.classList.add("playing");
     musicBox.classList.add("playing", "has-played");
   };
+  
   audio.onpause = () => {
     playBtn.textContent = "▶";
     musicArt.classList.remove("playing");
     musicBox.classList.remove("playing");
   };
-
-  /* ==================================================== */
-  /* THÊM CODE TỰ ĐỘNG PHÁT NHẠC VÀO ĐÂY (Do trình duyệt chặn nên phải chờ click) */
-  /* ==================================================== */
-  // 1. Thử phát ngay khi vừa tải trang
-  audio.play().catch(() => {
-    console.log("Trình duyệt chặn autoplay, đang chờ người dùng click...");
-  });
-
-  // 2. Lắng nghe tương tác đầu tiên của người dùng để phát nhạc
-  const startAudioOnInteraction = () => {
-    if (audio && audio.paused) {
-      audio.play().catch(() => {});
-    }
-    // Phát xong thì gỡ bỏ các sự kiện để không bị kích hoạt lại
-    document.removeEventListener("click", startAudioOnInteraction);
-    document.removeEventListener("touchstart", startAudioOnInteraction);
-    document.removeEventListener("scroll", startAudioOnInteraction);
-    document.removeEventListener("keydown", startAudioOnInteraction);
-  };
-
-  document.addEventListener("click", startAudioOnInteraction);
-  document.addEventListener("touchstart", startAudioOnInteraction);
-  document.addEventListener("scroll", startAudioOnInteraction);
-  document.addEventListener("keydown", startAudioOnInteraction);
-  /* ==================================================== */
 
   progressWrap.onclick = (e) => {
     if (!audio || !audio.duration) return;
@@ -301,12 +310,16 @@ if (CONFIG.song.file) {
 
 volSlider.addEventListener("input", (e) => {
   const val = parseFloat(e.target.value);
-  if (audio) audio.volume = val;
+  if (audio) {
+    audio.volume = val;
+    audio.muted = false; // Kéo thanh âm lượng là tự động mở tiếng
+  }
   if (val > 0) prevVolume = val;
   setVolUI(val);
 });
 
-volBtn.onclick = () => {
+volBtn.onclick = (e) => {
+  e.stopPropagation(); // Ngăn sự kiện click lan ra ngoài (tránh kích hoạt unmuteOnInteraction sai)
   if (!audio) return;
   if (audio.volume > 0) {
     prevVolume = audio.volume;
@@ -319,12 +332,16 @@ volBtn.onclick = () => {
   }
 };
 
-playBtn.onclick = () => {
+playBtn.onclick = (e) => {
+  e.stopPropagation();
   if (!audio) {
     playBtn.textContent = "✕";
     return;
   }
   musicBox.classList.add("has-played");
-  if (audio.paused) audio.play().catch(() => {});
-  else audio.pause();
+  if (audio.paused) {
+    audio.play().catch(() => {});
+  } else {
+    audio.pause();
+  }
 };
