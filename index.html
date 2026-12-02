@@ -5,37 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#050505">
   
-  <!-- Tiêu đề và mô tả -->
+  <!-- Đã sửa Title cho khớp với Discord -->
   <title>Hoàng Trung Hiếu | Developer</title>
-  <meta name="description" content="Just a Young Normal Dev - Python & Vibe Coding">
 
-  <!-- CÁC THẺ META DÀNH CHO FACEBOOK / MESSENGER / DISCORD -->
+  <!-- CÁC THẺ META BẮT BUỘC ĐỂ DISCORD/MESSENGER LOAD ẢNH -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hgtrughieu.github.io/profile/">
   <meta property="og:title" content="Hoàng Trung Hiếu | Developer">
   <meta property="og:description" content="Just a Young Normal Dev - Python & Vibe Coding">
   
-  <!-- BẮT BUỘC: Thay link ảnh trực tiếp (i.ibb.co/...) vào đây -->
-  <meta property="og:image" content="LINK_TRUC_TIEP_CUA_ANH">
-  <meta property="og:image:secure_url" content="LINK_TRUC_TIEP_CUA_ANH">
-  <meta property="og:image:type" content="image/jpeg">
-  <!-- Bạn có thể để 1200x630 để Messenger hiển thị ảnh to, hoặc điền đúng kích thước ảnh thật của bạn -->
+  <!-- BẠN CÓ THỂ ĐỔI LINK ẢNH MỚI VÀO 2 DÒNG DƯỚI NẾU MUỐN, CÒN KHÔNG THÌ ĐỂ NGUYÊN -->
+  <meta property="og:image" content="https://i.ibb.co/GQrkq4b7/avt.jpg">
+  <meta property="og:image:secure_url" content="https://i.ibb.co/GQrkq4b7/avt.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="1200">
 
-  <!-- CÁC THẺ META DÀNH CHO TWITTER (VÀ DISCORD) -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hoàng Trung Hiếu | Developer">
   <meta name="twitter:description" content="Just a Young Normal Dev - Python & Vibe Coding">
-  <meta name="twitter:image" content="LINK_TRUC_TIEP_CUA_ANH">
+  <meta name="twitter:image" content="https://i.ibb.co/GQrkq4b7/avt.jpg">
 
-  <!-- FONTS & CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- PHẦN THÂN GIỮ NGUYÊN BẢN GỐC CỦA BẠN -->
   <div class="bg-scene" id="bgScene" aria-hidden="true">
     <img id="bgImage" class="bg-media" alt="" hidden>
     <video id="bgVideo" class="bg-media" autoplay muted loop playsinline preload="auto" hidden></video>
@@ -53,8 +49,7 @@
       <div class="glass-panel profile-card">
         <div class="avatar-block">
           <div class="avatar-frame">
-            <!-- CŨNG THAY LINK ẢNH TRỰC TIẾP VÀO ĐÂY ĐỂ WEB HIỂN THỊ ĐÚNG -->
-            <img id="avatar" src="LINK_TRUC_TIEP_CUA_ANH" alt="Hoàng Trung Hiếu" class="avatar-img">
+            <img id="avatar" src="https://i.ibb.co/GQrkq4b7/avt.jpg" alt="hgtrughieu" class="avatar-img">
           </div>
         </div>
 
@@ -127,6 +122,7 @@
             <button class="copy-btn zoom-qr-btn" id="openQrBtn" type="button">Phóng to mã QR ↗</button>
           </div>
           <button class="qr-thumb" id="qrThumb" type="button" title="Bấm để phóng to mã QR">
+            <!-- Giữ nguyên đường dẫn thư mục assets như ban đầu -->
             <img id="payQr" src="assets/qr.jpg?v=4" alt="QR thanh toán">
           </button>
         </div>
@@ -143,4 +139,11 @@
     <div class="glass-panel modal-box">
       <img id="modalQr" alt="Mã QR">
       <p id="modalCaption"></p>
-      <button class="
+      <button class="close-btn" id="closeModal" type="button">Đóng</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
