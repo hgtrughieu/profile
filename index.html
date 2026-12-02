@@ -12,8 +12,6 @@
   <meta property="og:url" content="https://hgtrughieu.github.io/profile/">
   <meta property="og:title" content="Hoàng Trung Hiếu | Developer">
   <meta property="og:description" content="Just a Young Normal Dev - Python & Vibe Coding">
-  
-  <!-- Thay link ảnh i.ibb.co của bạn vào đây nếu muốn đổi avatar hiển thị khi share link -->
   <meta property="og:image" content="https://i.ibb.co/GQrkq4b7/avt.jpg">
   <meta property="og:image:secure_url" content="https://i.ibb.co/GQrkq4b7/avt.jpg">
   <meta property="og:image:width" content="1200">
@@ -120,8 +118,8 @@
             <button class="copy-btn zoom-qr-btn" id="openQrBtn" type="button">Phóng to mã QR ↗</button>
           </div>
           <button class="qr-thumb" id="qrThumb" type="button" title="Bấm để phóng to mã QR">
-            <!-- Đã sửa thành qr.png theo đúng file của bạn -->
-            <img id="payQr" src="assets/qr.png" alt="QR thanh toán">
+            <!-- Đã sửa thành .png -->
+            <img id="payQr" src="assets/qr.png?v=4" alt="QR thanh toán">
           </button>
         </div>
       </section>
@@ -143,9 +141,11 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Thẻ Audio phát nhạc (Trỏ đúng vào file wedj.mp4) -->
-  <audio id="bgMusic" src="assets/wedj.mp4" loop></audio>
+  <!-- Vùng chứa ẩn cho YouTube Iframe -->
+  <div id="youtube-player" style="position: absolute; width: 0; height: 0; visibility: hidden;"></div>
 
+  <!-- Load YouTube API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script src="script.js"></script>
 </body>
 </html>
