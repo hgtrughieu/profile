@@ -266,6 +266,32 @@ if (CONFIG.song.file) {
     musicBox.classList.remove("playing");
   };
 
+  /* ==================================================== */
+  /* THÊM CODE TỰ ĐỘNG PHÁT NHẠC VÀO ĐÂY (Do trình duyệt chặn nên phải chờ click) */
+  /* ==================================================== */
+  // 1. Thử phát ngay khi vừa tải trang
+  audio.play().catch(() => {
+    console.log("Trình duyệt chặn autoplay, đang chờ người dùng click...");
+  });
+
+  // 2. Lắng nghe tương tác đầu tiên của người dùng để phát nhạc
+  const startAudioOnInteraction = () => {
+    if (audio && audio.paused) {
+      audio.play().catch(() => {});
+    }
+    // Phát xong thì gỡ bỏ các sự kiện để không bị kích hoạt lại
+    document.removeEventListener("click", startAudioOnInteraction);
+    document.removeEventListener("touchstart", startAudioOnInteraction);
+    document.removeEventListener("scroll", startAudioOnInteraction);
+    document.removeEventListener("keydown", startAudioOnInteraction);
+  };
+
+  document.addEventListener("click", startAudioOnInteraction);
+  document.addEventListener("touchstart", startAudioOnInteraction);
+  document.addEventListener("scroll", startAudioOnInteraction);
+  document.addEventListener("keydown", startAudioOnInteraction);
+  /* ==================================================== */
+
   progressWrap.onclick = (e) => {
     if (!audio || !audio.duration) return;
     const r = progressWrap.getBoundingClientRect();
