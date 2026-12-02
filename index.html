@@ -4,30 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#050505">
-  <meta name="description" content="hgtrughieu — Developer Profile">
   <title>hgtrughieu</title>
 
-  <!-- Open Graph (Hiển thị khi gửi link Discord, Facebook) -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hgtrughieu.github.io/profile/">
   <meta property="og:title" content="hgtrughieu">
-  <meta property="og:description" content="Just a Young Normal Dev">
-  <meta property="og:image" content="https://i.ibb.co/wFTqPhFf/avt.jpg">
+  <meta property="og:image" content="https://i.ibb.co/GQrkq4b7/avt.jpg">
 
-  <!-- Twitter (Dự phòng) -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="hgtrughieu">
-  <meta name="twitter:description" content="Just a Young Normal Dev">
-  <meta name="twitter:image" content="https://i.ibb.co/wFTqPhFf/avt.jpg">
+  <meta name="twitter:image" content="https://i.ibb.co/GQrkq4b7/avt.jpg">
 
-  <!-- Fonts & CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Animated background layer -->
   <div class="bg-scene" id="bgScene" aria-hidden="true">
     <img id="bgImage" class="bg-media" alt="" hidden>
     <video id="bgVideo" class="bg-media" autoplay muted loop playsinline preload="auto" hidden></video>
@@ -41,12 +34,11 @@
   </div>
 
   <div class="dossier-layout">
-    <!-- Left Sidebar: Liquid Glass Profile Card -->
     <aside class="dossier-sidebar">
       <div class="glass-panel profile-card">
         <div class="avatar-block">
           <div class="avatar-frame">
-            <img id="avatar" src="https://i.ibb.co/wFTqPhFf/avt.jpg" alt="hgtrughieu" class="avatar-img">
+            <img id="avatar" src="https://i.ibb.co/GQrkq4b7/avt.jpg" alt="hgtrughieu" class="avatar-img">
           </div>
         </div>
 
@@ -77,7 +69,6 @@
           </div>
         </div>
 
-        <!-- Compact Music Player -->
         <div class="music" id="musicBox">
           <div class="music-art" aria-hidden="true">
             <i></i><i></i><i></i><i></i>
@@ -89,7 +80,7 @@
           </div>
           <div class="music-controls">
             <div class="volume-wrap" id="volumeWrap">
-              <button class="vol-btn" id="volBtn" type="button" aria-label="Bật / Tắt tiếng" title="Âm lượng">🔊</button>
+              <button class="vol-btn" id="volBtn" type="button" aria-label="Bật / Tắt tiếng">🔊</button>
               <input type="range" id="volSlider" min="0" max="1" step="0.02" value="0.75" aria-label="Âm lượng">
             </div>
             <button class="play-btn" id="playBtn" type="button" aria-label="Phát / Tạm dừng">▶</button>
@@ -98,7 +89,6 @@
       </div>
     </aside>
 
-    <!-- Right Main Panel: Dossier Sheets -->
     <main class="dossier-main">
       <section class="glass-panel section-card">
         <span class="section-meta">01 · CONTACT</span>
@@ -120,8 +110,8 @@
             <small class="pay-note" id="payNote">QR nhận tiền từ mọi ứng dụng chuyển tiền</small>
             <button class="copy-btn zoom-qr-btn" id="openQrBtn" type="button">Phóng to mã QR ↗</button>
           </div>
-          <button class="qr-thumb" id="qrThumb" type="button" title="Bấm để phóng to mã QR" aria-label="Phóng to mã QR">
-            <img id="payQr" src="assets/qr.jpg?v=4" alt="QR thanh toán TO ANH TU">
+          <button class="qr-thumb" id="qrThumb" type="button" title="Bấm để phóng to mã QR">
+            <img id="payQr" src="assets/qr.jpg?v=4" alt="QR thanh toán">
           </button>
         </div>
       </section>
@@ -135,7 +125,7 @@
 
   <div class="modal" id="qrModal" aria-hidden="true">
     <div class="glass-panel modal-box">
-      <img id="modalQr" alt="Mã QR thanh toán">
+      <img id="modalQr" alt="Mã QR">
       <p id="modalCaption"></p>
       <button class="close-btn" id="closeModal" type="button">Đóng</button>
     </div>
