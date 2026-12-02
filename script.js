@@ -1,6 +1,5 @@
 /* =========================
    EASY CONFIG
-   Chỉnh sửa thông tin tại đây.
 ========================= */
 const CONFIG = {
   name: "Hoàng Trung Hiếu",
@@ -31,8 +30,7 @@ const CONFIG = {
   ],
   song: {
     title: "Wedj",
-    artist: "Hoàng Trung Hiếu",
-    file: "assets/wedj.mp4"
+    artist: "Hoàng Trung Hiếu"
   },
   payment: {
     bank: "",
@@ -225,10 +223,15 @@ document.getElementById("shareBtn").onclick = async () => {
 };
 
 /* =========================================
-   MUSIC PLAYER & MUTED AUTOPLAY TRICK
+   MUSIC PLAYER BẰNG YOUTUBE IFRAME API
 ========================================= */
-const DEFAULT_VOLUME = 0.75;
-let audio = null;
+// ⚠️ THAY ID VIDEO YOUTUBE CỦA BẠN VÀO ĐÂY (Ví dụ: dQw4w9WgXcQ)
+const YOUTUBE_VIDEO_ID = "dQw4w9WgXcQ"; 
+
+const DEFAULT_VOLUME = 75; // Từ 0 đến 100
+let ytPlayer = null;
+let progressInterval = null;
+
 const playBtn = document.getElementById("playBtn");
 const musicArt = document.querySelector(".music-art");
 const musicBox = document.getElementById("musicBox");
@@ -239,109 +242,108 @@ const volBtn = document.getElementById("volBtn");
 let prevVolume = DEFAULT_VOLUME;
 
 function setVolUI(v) {
-  volSlider.value = v;
-  volSlider.style.setProperty("--vol-percent", Math.round(v * 100) + "%");
-  volBtn.textContent = v === 0 ? "🔇" : v < 0.5 ? "🔉" : "🔊";
+  volSlider.value = v / 100;
+  volSlider.style.setProperty("--vol-percent", v + "%");
+  volBtn.textContent = v === 0 ? "🔇" : v < 50 ? "🔉" : "🔊";
 }
 
-if (CONFIG.song.file) {
-  audio = new Audio(CONFIG.song.file);
-  audio.loop = true;
-  audio.volume = DEFAULT_VOLUME;
-  
-  // MẸO AUTOPLAY: Bắt đầu ở trạng thái CÂM (Muted) để trình duyệt cho phép phát
-  audio.muted = true; 
-  setVolUI(0); // Hiển thị UI đang tắt tiếng
+// Hàm này tự động được gọi bởi YouTube API khi tải xong
+window.onYouTubeIframeAPIReady = function() {
+  ytPlayer = new YT.Player('youtube-player', {
+    height: '0',
+    width: '0',
+    videoId: YOUTUBE_VIDEO_ID,
+    playerVars: {
+      'autoplay': 1,
+      'controls': 0,
+      'loop': 1,
+      'playlist': YOUTUBE_VIDEO_ID,
+      'playsinline': 1
+    },
+    events: {
+      'onReady': onPlayerReady,
+      'onStateChange': onPlayerStateChange
+    }
+  });
+};
 
-  // Cố gắng phát nhạc ngay lập tức (Lúc này trình duyệt CHO PHÉP vì đang muted)
-  audio.play().then(() => {
-    // Nếu phát thành công, cập nhật UI thành nút Pause
+function onPlayerReady(event) {
+  ytPlayer.setVolume(DEFAULT_VOLUME);
+  setVolUI(DEFAULT_VOLUME);
+  
+  // Cố gắng tự động phát
+  event.target.playVideo();
+  
+  // Cập nhật thanh tiến trình mỗi giây
+  progressInterval = setInterval(() => {
+    if (ytPlayer && ytPlayer.getCurrentTime && ytPlayer.getDuration) {
+      const current = ytPlayer.getCurrentTime();
+      const duration = ytPlayer.getDuration();
+      if (duration > 0) {
+        progressBar.style.width = (current / duration) * 100 + "%";
+      }
+    }
+  }, 1000);
+}
+
+function onPlayerStateChange(event) {
+  // 1 là đang phát (Playing), 2 là tạm dừng (Paused)
+  if (event.data == YT.PlayerState.PLAYING) {
     playBtn.textContent = "❚❚";
     musicArt.classList.add("playing");
     musicBox.classList.add("playing", "has-played");
-  }).catch((e) => {
-    console.log("Trình duyệt chặn autoplay hoàn toàn:", e);
-  });
-
-  // Lắng nghe tương tác đầu tiên của người dùng để MỞ ÂM THANH
-  const unmuteOnInteraction = () => {
-    if (audio.muted) {
-      audio.muted = false; // Bật tiếng
-      setVolUI(DEFAULT_VOLUME); // Cập nhật thanh trượt âm lượng
-    }
-    // Phát xong thì gỡ bỏ các sự kiện để không bị lặp lại
-    document.removeEventListener("click", unmuteOnInteraction);
-    document.removeEventListener("touchstart", unmuteOnInteraction);
-    document.removeEventListener("scroll", unmuteOnInteraction);
-    document.removeEventListener("keydown", unmuteOnInteraction);
-  };
-
-  // Gắn sự kiện vào toàn bộ trang web
-  document.addEventListener("click", unmuteOnInteraction);
-  document.addEventListener("touchstart", unmuteOnInteraction);
-  document.addEventListener("scroll", unmuteOnInteraction);
-  document.addEventListener("keydown", unmuteOnInteraction);
-
-  // Xử lý thanh tiến trình
-  audio.addEventListener("timeupdate", () => {
-    if (audio.duration) {
-      progressBar.style.width = (audio.currentTime / audio.duration) * 100 + "%";
-    }
-  });
-  
-  audio.onplay = () => {
-    playBtn.textContent = "❚❚";
-    musicArt.classList.add("playing");
-    musicBox.classList.add("playing", "has-played");
-  };
-  
-  audio.onpause = () => {
+  } else if (event.data == YT.PlayerState.PAUSED) {
     playBtn.textContent = "▶";
     musicArt.classList.remove("playing");
     musicBox.classList.remove("playing");
-  };
-
-  progressWrap.onclick = (e) => {
-    if (!audio || !audio.duration) return;
-    const r = progressWrap.getBoundingClientRect();
-    audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
-  };
+  }
 }
 
+// Xử lý nút Play/Pause
+playBtn.onclick = (e) => {
+  e.stopPropagation();
+  if (!ytPlayer || !ytPlayer.getPlayerState) return;
+  
+  musicBox.classList.add("has-played");
+  if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
+    ytPlayer.pauseVideo();
+  } else {
+    ytPlayer.playVideo();
+  }
+};
+
+// Xử lý thanh trượt âm lượng
 volSlider.addEventListener("input", (e) => {
-  const val = parseFloat(e.target.value);
-  if (audio) {
-    audio.volume = val;
-    audio.muted = false; // Kéo thanh âm lượng là tự động mở tiếng
+  const val = parseFloat(e.target.value) * 100;
+  if (ytPlayer && ytPlayer.setVolume) {
+    ytPlayer.setVolume(val);
+    if (val > 0) ytPlayer.unMute();
   }
   if (val > 0) prevVolume = val;
   setVolUI(val);
 });
 
+// Nút tắt/bật tiếng
 volBtn.onclick = (e) => {
-  e.stopPropagation(); // Ngăn sự kiện click lan ra ngoài (tránh kích hoạt unmuteOnInteraction sai)
-  if (!audio) return;
-  if (audio.volume > 0) {
-    prevVolume = audio.volume;
-    audio.volume = 0;
+  e.stopPropagation();
+  if (!ytPlayer || !ytPlayer.getVolume) return;
+  
+  const currentVol = ytPlayer.getVolume();
+  if (currentVol > 0) {
+    prevVolume = currentVol;
+    ytPlayer.setVolume(0);
     setVolUI(0);
   } else {
     const restore = prevVolume > 0 ? prevVolume : DEFAULT_VOLUME;
-    audio.volume = restore;
+    ytPlayer.setVolume(restore);
     setVolUI(restore);
   }
 };
 
-playBtn.onclick = (e) => {
-  e.stopPropagation();
-  if (!audio) {
-    playBtn.textContent = "✕";
-    return;
-  }
-  musicBox.classList.add("has-played");
-  if (audio.paused) {
-    audio.play().catch(() => {});
-  } else {
-    audio.pause();
-  }
+// Tua nhạc
+progressWrap.onclick = (e) => {
+  if (!ytPlayer || !ytPlayer.getDuration || ytPlayer.getDuration() === 0) return;
+  const r = progressWrap.getBoundingClientRect();
+  const pos = (e.clientX - r.left) / r.width;
+  ytPlayer.seekTo(pos * ytPlayer.getDuration(), true);
 };
