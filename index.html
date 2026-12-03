@@ -90,12 +90,6 @@
             <button class="play-btn" id="playBtn" type="button" aria-label="Phát / Tạm dừng">▶</button>
           </div>
         </div>
-
-        <!-- Đã thêm View Counter -->
-        <div class="view-counter" id="viewCounter">
-          <i class="fas fa-eye"></i> <span id="viewCount">...</span> lượt xem
-        </div>
-
       </div>
     </aside>
 
@@ -126,8 +120,12 @@
         </div>
       </section>
 
+      <!-- Cập nhật Footer với View Counter -->
       <footer class="dossier-footer">
         <span>© <span id="year"></span> <span id="footerName">hgtrughieu</span></span>
+        <div class="view-counter" id="viewCounter">
+          <i class="fas fa-eye"></i> <span id="viewCount">...</span> lượt xem
+        </div>
         <button class="footer-share" id="shareBtn" type="button">Copy link ↗</button>
       </footer>
     </main>
