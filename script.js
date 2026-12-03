@@ -7,12 +7,13 @@ const CONFIG = {
   username: "@hgtrughieu",
   avatar: "https://i.ibb.co/GQrkq4b7/avt.jpg",
   bio: "Just a Young Normal Dev",
-  location: "VietNamese",
+  location: "Việt Nam",
   roles: ["Python", "Vibe Coding"],
   skills: ["Python", "Vibe Coding"],
-  /* Ảnh động (.gif/.webp) hoặc video (.mp4/.webm) làm nền sau lớp kính.
-     Để trống sẽ dùng nền ánh sáng xanh non chuyển động tích hợp sẵn. */
-  bgMedia: "assets/bg.mp4",
+  
+  /* Đổi tên file nền cho đúng với file mày up lên GitHub */
+  bgMedia: "assets/bg.mp4", 
+  
   socials: [
     { icon: "◈", name: "Discord", desc: "Nhắn tin trực tiếp qua Discord", url: "https://discord.com/users/1319324532628131840" },
     { icon: "f", name: "Facebook", desc: "facebook.com/hoangtrunghieu307210", url: "https://www.facebook.com/hoangtrunghieu307210/" }
@@ -34,12 +35,12 @@ const CONFIG = {
   song: {
     title: "Wedj",
     artist: "Hoàng Trung Hiếu",
-    file: "assets/wedj.mp4"
+    file: "assets/wedj.mp3" // Đã đổi thành mp3 cho trình duyệt dễ đọc
   },
   payment: {
-    bank: "",              // Mã ngân hàng VietQR nếu không dùng qrImage
+    bank: "", 
     bankName: "QR Thanh Toán",
-    account: "",           // Điền STK vào đây nếu muốn hiện thêm nút Copy STK
+    account: "", 
     owner: "Hoàng Trung Hiếu",
     note: "QR nhận tiền từ mọi ứng dụng chuyển tiền",
     qrImage: "assets/qr.png?v=4"
@@ -56,7 +57,7 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
 }
 
-/* Optional custom animated background (GIF / WebP / MP4 / WebM) */
+/* Background Setup */
 if (CONFIG.bgMedia) {
   const bgScene = document.getElementById("bgScene");
   const isVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(CONFIG.bgMedia);
@@ -73,7 +74,7 @@ if (CONFIG.bgMedia) {
   bgScene.classList.add("has-media");
 }
 
-/* 10 gentle floating meadow motes (pure CSS GPU animation, zero JS loop) */
+/* Hiệu ứng hạt bay */
 const motesBox = document.getElementById("motes");
 if (motesBox && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const frag = document.createDocumentFragment();
@@ -105,6 +106,7 @@ document.getElementById("stackInline").textContent = CONFIG.skills.join(" · ");
 document.getElementById("songTitle").textContent = CONFIG.song.title;
 document.getElementById("songArtist").textContent = CONFIG.song.artist;
 
+/* Render Socials & Projects */
 const socialsEl = document.getElementById("socials");
 if (socialsEl) {
   CONFIG.socials.forEach(s => {
@@ -133,8 +135,7 @@ if (projectsEl) {
 
 /* Payment & QR */
 const pay = CONFIG.payment;
-const qrUrl = pay.qrImage ||
-  `https://img.vietqr.io/image/${encodeURIComponent(pay.bank)}-${encodeURIComponent(pay.account)}-qr_only.png?accountName=${encodeURIComponent(pay.owner)}`;
+const qrUrl = pay.qrImage || `https://img.vietqr.io/image/${encodeURIComponent(pay.bank)}-${encodeURIComponent(pay.account)}-qr_only.png?accountName=${encodeURIComponent(pay.owner)}`;
 
 document.getElementById("payBank").textContent = pay.bankName;
 document.getElementById("payOwner").textContent = pay.owner;
@@ -159,6 +160,7 @@ document.getElementById("copyAccBtn").onclick = async () => {
   }
 };
 
+/* Modal QR */
 const qrModal = document.getElementById("qrModal");
 const modalQr = document.getElementById("modalQr");
 const modalCaption = document.getElementById("modalCaption");
@@ -205,7 +207,7 @@ function typeLoop() {
 }
 typeLoop();
 
-/* Local time & Year */
+/* Time & Year */
 function updateTime() {
   document.getElementById("localTime").textContent =
     new Intl.DateTimeFormat("vi-VN", { hour: "2-digit", minute: "2-digit" }).format(new Date());
@@ -214,7 +216,7 @@ updateTime();
 setInterval(updateTime, 30000);
 document.getElementById("year").textContent = new Date().getFullYear();
 
-/* Share */
+/* Share button */
 document.getElementById("shareBtn").onclick = async () => {
   try {
     if (navigator.share) {
@@ -226,7 +228,7 @@ document.getElementById("shareBtn").onclick = async () => {
   } catch {}
 };
 
-/* Music player (default volume = 3/4) */
+/* Music Player (Bấm mới chạy, âm lượng 75%) */
 const DEFAULT_VOLUME = 0.75;
 let audio = null;
 const playBtn = document.getElementById("playBtn");
