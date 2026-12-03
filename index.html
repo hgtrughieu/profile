@@ -7,7 +7,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* --- RESET & BACKGROUND TỐI --- */
         * {
             margin: 0;
             padding: 0;
@@ -16,14 +15,27 @@
         }
 
         body {
-            /* Nền tối gradient cực nhẹ, không dùng hiệu ứng phức tạp gây lỗi */
-            background: linear-gradient(135deg, #0a0a0f 0%, #15151e 100%);
+            background-color: #0a0a0f;
             color: #ffffff;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 40px 20px;
+            /* Nếu mày có ảnh nền, thay 'assets/background.jpg' vào đây */
+            /* background-image: url('assets/background.jpg'); */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        /* Lớp phủ đen mờ để chữ dễ đọc nếu có ảnh nền */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 10, 15, 0.85); /* Độ mờ 0.85 */
+            z-index: -1;
         }
 
         .container {
@@ -31,9 +43,10 @@
             gap: 20px;
             max-width: 950px;
             width: 100%;
+            position: relative;
+            z-index: 1;
         }
 
-        /* --- CỘT TRÁI (THÔNG TIN CÁ NHÂN) --- */
         .left-panel {
             background-color: #121217;
             border: 1px solid #22222a;
@@ -51,8 +64,9 @@
             border-radius: 50%;
             border: 2px solid #333;
             margin-bottom: 15px;
-            /* Thay link ảnh đại diện của mày vào đây */
-            background-image: url('https://ui-avatars.com/api/?name=Trung+Hieu&background=1a1a2e&color=fff&size=120');
+            /* Thay ảnh đại diện của mày vào đây */
+            background-image: url('assets/avatar.jpg'); 
+            background-color: #1a1a2e; /* Màu nền dự phòng nếu ảnh lỗi */
             background-size: cover;
             background-position: center;
         }
@@ -66,21 +80,13 @@
         .username {
             color: #777;
             font-size: 14px;
-            margin-bottom: 15px;
-        }
-
-        .divider-vertical {
-            width: 2px;
-            height: 15px;
-            background-color: #444;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
 
         .bio {
             color: #aaa;
             font-size: 14px;
-            margin-bottom: 30px;
-            text-align: center;
+            margin-bottom: 25px;
         }
 
         .info-list {
@@ -88,7 +94,7 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
 
         .info-item {
@@ -102,15 +108,11 @@
         .info-label {
             color: #666;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
         }
 
         .info-value {
             color: #fff;
             font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 5px;
         }
 
         .status-dot {
@@ -118,9 +120,11 @@
             height: 6px;
             background-color: #00ff88;
             border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
         }
 
-        /* Trình phát nhạc */
+        /* Music Player */
         .music-player {
             background-color: #1a1a24;
             border: 1px solid #22222a;
@@ -143,41 +147,19 @@
             color: #777;
         }
 
-        .music-info {
-            flex: 1;
-            overflow: hidden;
-        }
-
-        .music-title {
-            font-size: 13px;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .music-artist {
-            font-size: 11px;
-            color: #777;
-        }
+        .music-info { flex: 1; }
+        .music-title { font-size: 13px; font-weight: 600; }
+        .music-artist { font-size: 11px; color: #777; }
 
         .play-btn {
-            width: 35px;
-            height: 35px;
+            width: 35px; height: 35px;
             border-radius: 50%;
-            background-color: #fff;
-            color: #000;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: transform 0.2s;
+            background-color: #fff; color: #000;
+            border: none; cursor: pointer;
+            display: flex; justify-content: center; align-items: center;
         }
 
-        .play-btn:hover {
-            transform: scale(1.1);
-        }
-
-        /* --- CỘT PHẢI (BOX LIÊN HỆ & THANH TOÁN) --- */
+        /* Right Panel */
         .right-panel {
             flex: 1;
             display: flex;
@@ -198,45 +180,46 @@
             text-transform: uppercase;
             letter-spacing: 1px;
             margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .box-header::before {
-            content: '';
-            width: 20px;
-            height: 1px;
-            background-color: #333;
         }
 
         .box-title {
             font-size: 18px;
             font-weight: 600;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
 
-        /* Typing Effect */
-        .typing-container {
-            font-size: 22px;
-            font-weight: 700;
+        /* Contact Grid */
+        .contact-grid {
+            display: flex;
+            gap: 15px;
+        }
+
+        .contact-btn {
+            flex: 1;
+            background-color: #1a1a24;
+            border: 1px solid #22222a;
+            border-radius: 12px;
+            padding: 15px;
+            text-decoration: none;
             color: #fff;
-            height: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition: 0.2s;
         }
 
-        .cursor {
-            display: inline-block;
-            width: 2px;
-            height: 20px;
-            background-color: #fff;
-            animation: blink 1s infinite;
-            vertical-align: text-bottom;
+        .contact-btn:hover {
+            background-color: #22222a;
         }
 
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
+        .contact-btn i {
+            font-size: 20px;
+            color: #aaa;
+            margin-bottom: 5px;
         }
+
+        .contact-name { font-size: 14px; font-weight: 600; }
+        .contact-desc { font-size: 12px; color: #777; }
 
         /* Payment Box */
         .payment-content {
@@ -260,19 +243,12 @@
             padding: 4px 8px;
             border-radius: 4px;
             font-size: 11px;
-            width: fit-content;
             color: #bbb;
+            width: fit-content;
         }
 
-        .bank-name {
-            font-size: 15px;
-            font-weight: 600;
-        }
-
-        .bank-account {
-            color: #777;
-            font-size: 13px;
-        }
+        .bank-name { font-size: 15px; font-weight: 600; }
+        .bank-account { color: #777; font-size: 13px; }
 
         .qr-btn {
             background-color: transparent;
@@ -283,12 +259,6 @@
             cursor: pointer;
             font-size: 12px;
             margin-top: 5px;
-            transition: 0.2s;
-        }
-
-        .qr-btn:hover {
-            background-color: #22222a;
-            color: #fff;
         }
 
         .qr-code {
@@ -307,14 +277,10 @@
             margin-top: 15px;
         }
 
-        /* Responsive cho điện thoại */
         @media (max-width: 800px) {
-            .container {
-                flex-direction: column;
-            }
-            .left-panel {
-                width: 100%;
-            }
+            .container { flex-direction: column; }
+            .left-panel { width: 100%; }
+            .contact-grid { flex-direction: column; }
         }
     </style>
 </head>
@@ -326,17 +292,16 @@
             <div class="avatar"></div>
             <div class="name">hgtrughieu</div>
             <div class="username">@hgtrughieu</div>
-            <div class="divider-vertical"></div>
             <div class="bio">Just a Young Normal Dev</div>
 
             <div class="info-list">
                 <div class="info-item">
                     <span class="info-label">Stack</span>
-                    <span class="info-value" style="color: #00ff88;">Python</span>
+                    <span class="info-value">Python . Vibe Coding</span>
                 </div>
                 <div class="info-item">
                     <span class="info-label">Địa Điểm</span>
-                    <span class="info-value">Việt Nam</span>
+                    <span class="info-value">VietNam</span>
                 </div>
                 <div class="info-item">
                     <span class="info-label">Trạng Thái</span>
@@ -348,11 +313,8 @@
                 </div>
             </div>
 
-            <!-- TRÌNH PHÁT NHẠC (Bấm mới chạy) -->
             <div class="music-player">
-                <div class="music-icon">
-                    <i class="fas fa-music"></i>
-                </div>
+                <div class="music-icon"><i class="fas fa-music"></i></div>
                 <div class="music-info">
                     <div class="music-title">Love Like You</div>
                     <div class="music-artist">Steven Universe</div>
@@ -360,23 +322,32 @@
                 <button class="play-btn" id="playBtn">
                     <i class="fas fa-play" id="playIcon"></i>
                 </button>
-                <!-- Link nhạc mp3 thay vào đây -->
                 <audio id="bgMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
             </div>
         </div>
 
         <!-- CỘT PHẢI -->
         <div class="right-panel">
-            <!-- BOX LIÊN HỆ -->
+            <!-- CONTACT BOX -->
             <div class="box">
                 <div class="box-header">01 . CONTACT</div>
                 <div class="box-title">Thông tin liên hệ</div>
-                <div class="typing-container">
-                    <span id="typingText"></span><span class="cursor"></span>
+                
+                <div class="contact-grid">
+                    <a href="https://discord.com/" class="contact-btn">
+                        <i class="fab fa-discord"></i>
+                        <div class="contact-name">Discord</div>
+                        <div class="contact-desc">Nhắn tin trực tiếp qua Discord</div>
+                    </a>
+                    <a href="https://facebook.com/" class="contact-btn">
+                        <i class="fab fa-facebook"></i>
+                        <div class="contact-name">Facebook</div>
+                        <div class="contact-desc">facebook.com/hoangtrunghieu307210</div>
+                    </a>
                 </div>
             </div>
 
-            <!-- BOX THANH TOÁN -->
+            <!-- PAYMENT BOX -->
             <div class="box">
                 <div class="box-header">02 . PAYMENT</div>
                 <div class="box-title">Thông tin thanh toán</div>
@@ -384,16 +355,16 @@
                 <div class="payment-content">
                     <div class="bank-info">
                         <span class="bank-tag">QR Thanh Toán</span>
-                        <div class="bank-name">TC ANH TU</div>
-                        <div class="bank-account">QR nhận tiền tưởng đúng chuyển tiền</div>
+                        <div class="bank-name">Hoàng Trung Hiếu</div>
+                        <div class="bank-account">QR nhận tiền từ mọi người dùng chuyển tiền</div>
                         <button class="qr-btn">Phóng to mã QR</button>
                     </div>
-                    <!-- Link ảnh QR thay vào đây -->
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=Techcombank" alt="QR Code" class="qr-code">
+                    <!-- Thay ảnh QR của mày vào đây (Ví dụ: assets/qr.png) -->
+                    <img src="assets/qr.png" alt="QR Code" class="qr-code">
                 </div>
 
                 <div class="footer">
-                    <span>© hgtrughieu</span>
+                    <span>© 2026 Hoàng Trung Hiếu</span>
                     <span>Copy link <i class="fas fa-arrow-up-right-from-square"></i></span>
                 </div>
             </div>
@@ -401,50 +372,17 @@
     </div>
 
     <script>
-        // 1. Đồng hồ thời gian thực
+        // Đồng hồ
         function updateClock() {
             const now = new Date();
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            document.getElementById('clock').textContent = `${hours}:${minutes}`;
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('clock').textContent = `${h}:${m}`;
         }
         setInterval(updateClock, 1000);
         updateClock();
 
-        // 2. Hiệu ứng gõ chữ (Typing)
-        const words = ["Python Developer", "Vibe Coding", "Frontend & Backend", "Chuyên Gia Hack Game"];
-        let wordIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        const typingElement = document.getElementById('typingText');
-
-        function type() {
-            const currentWord = words[wordIndex];
-            
-            if (isDeleting) {
-                typingElement.textContent = currentWord.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typingElement.textContent = currentWord.substring(0, charIndex + 1);
-                charIndex++;
-            }
-
-            let typeSpeed = isDeleting ? 40 : 80;
-
-            if (!isDeleting && charIndex === currentWord.length) {
-                typeSpeed = 2000; // Dừng 2s khi gõ xong
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                wordIndex = (wordIndex + 1) % words.length;
-                typeSpeed = 500; // Dừng 0.5s trước khi gõ từ mới
-            }
-
-            setTimeout(type, typeSpeed);
-        }
-        type();
-
-        // 3. Nút bấm phát nhạc thủ công
+        // Nhạc
         const audio = document.getElementById('bgMusic');
         const playBtn = document.getElementById('playBtn');
         const playIcon = document.getElementById('playIcon');
