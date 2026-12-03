@@ -301,23 +301,46 @@ playBtn.onclick = () => {
   else audio.pause();
 };
 
-/* View Counter */
+/* =========================
+   UPDATED VIEW COUNTER LOGIC
+   (1 view per 24h per device)
+========================= */
 async function initViewCounter() {
   const countEl = document.getElementById("viewCount");
   if (!countEl) return;
 
+  const now = Date.now();
+  const lastView = localStorage.getItem("hgtrughieu_last_view");
+  const oneDay = 24 * 60 * 60 * 1000; // 24 hours
+
   try {
-    const res = await fetch("https://api.counterapi.dev/v1/hgtrughieu_profile/views/up");
+    // Nếu chưa từng xem hoặc đã qua 24h -> Gọi API "up" để cộng 1
+    // Nếu chưa qua 24h -> Gọi API gốc để lấy số liệu không cộng
+    let url = "https://api.counterapi.dev/v1/hgtrughieu_profile/views";
+    let isNewView = false;
+
+    if (!lastView || (now - parseInt(lastView)) > oneDay) {
+      url += "/up";
+      isNewView = true;
+    }
+
+    const res = await fetch(url);
     const data = await res.json();
     
     if (data && (data.value !== undefined || data.count !== undefined)) {
       const views = data.value || data.count;
       countEl.textContent = views.toLocaleString('vi-VN');
+      
+      // Lưu lại thời gian nếu là view mới
+      if (isNewView) {
+        localStorage.setItem("hgtrughieu_last_view", now.toString());
+      }
     } else {
       countEl.textContent = "1";
     }
   } catch (err) {
-    countEl.textContent = Math.floor(Math.random() * 50) + 10; 
+    // Nếu lỗi mạng, hiện số mặc định cho đẹp
+    countEl.textContent = "1"; 
   }
 }
 initViewCounter();
