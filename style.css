@@ -79,9 +79,9 @@ button, input {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.6; /* Làm mờ video nếu có để hợp với tone tối */
+  opacity: 0.6;
   transform: scale(1.02);
-  filter: saturate(0) brightness(0.6); /* Chuyển video sang đen trắng */
+  filter: saturate(0) brightness(0.6);
 }
 
 .bg-scene.has-media .bg-blob {
@@ -174,12 +174,6 @@ button, input {
   top: 28%;
   background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, rgba(100, 100, 100, 0.01) 48%, transparent 70%);
   animation: drift4 15s ease-in-out infinite alternate;
-}
-
-.bg-sheen {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.03), transparent 60%);
 }
 
 @keyframes drift1 {
@@ -381,55 +375,6 @@ button, input {
   box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
 }
 
-/* Contact Links */
-.contact-links {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-bottom: 16px;
-}
-
-.link-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 7px 6px;
-  border-radius: 10px;
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 13px;
-  transition: color 0.2s, background 0.2s;
-}
-
-.link-item:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.link-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.link-icon {
-  width: 18px;
-  text-align: center;
-  color: var(--leaf-soft);
-  opacity: 0.85;
-}
-
-.link-arrow {
-  font-size: 12px;
-  opacity: 0.5;
-  transition: transform 0.2s, opacity 0.2s;
-}
-
-.link-item:hover .link-arrow {
-  transform: translate(2px, -2px);
-  opacity: 1;
-}
-
 /* Compact Liquid Music Player */
 .music {
   padding: 10px 11px;
@@ -616,6 +561,30 @@ button, input {
   transform: scale(0.93);
 }
 
+/* --- THÊM CSS CHO VIEW COUNTER --- */
+.view-counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  opacity: 0.8;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.view-counter:hover {
+  opacity: 1;
+  color: var(--leaf-soft);
+}
+
+.view-counter i {
+  font-size: 13px;
+}
+/* --------------------------------- */
+
 /* =========================================================
    Right Main Panel (Editorial Dossier Cards)
    ========================================================= */
@@ -627,34 +596,6 @@ button, input {
 
 .section-card {
   padding: 22px 24px;
-}
-
-/* Editorial Quote */
-.quote-card {
-  padding: 24px 26px;
-}
-
-.manifesto-quote {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(19px, 2.2vw, 23px);
-  line-height: 1.45;
-  color: #ffffff;
-  font-weight: 400;
-}
-
-.manifesto-author {
-  display: block;
-  margin-top: 10px;
-  font-family: var(--font-mono);
-  font-style: normal;
-  font-size: 11.5px;
-  color: var(--leaf-soft);
-  opacity: 0.85;
-}
-
-.manifesto-author::before {
-  content: "— ";
 }
 
 .section-meta {
@@ -988,7 +929,6 @@ button, input {
     font-size: 12.5px;
     margin-bottom: 14px;
   }
-  /* 2x2 compact bento tiles for dossier info on mobile */
   .dossier-details {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -1013,7 +953,6 @@ button, input {
   .dossier-item .mono {
     font-size: 11px;
   }
-  /* Keep contact cards side-by-side like iOS widgets */
   .section-card {
     padding: 16px;
   }
@@ -1045,7 +984,6 @@ button, input {
   .qr-thumb:active {
     transform: scale(0.97);
   }
-  /* Centered, scannable QR card on mobile */
   .payment-card {
     flex-direction: column-reverse;
     align-items: center;
@@ -1075,7 +1013,6 @@ button, input {
     border-radius: 11px;
     margin-top: 12px;
   }
-  /* Keep music bar tidy on narrow screens */
   .music {
     padding: 10px 11px;
     gap: 9px;
