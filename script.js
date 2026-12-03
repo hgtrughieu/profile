@@ -301,13 +301,12 @@ playBtn.onclick = () => {
   else audio.pause();
 };
 
-/* --- THÊM LOGIC ĐẾM LƯỢT XEM --- */
+/* View Counter */
 async function initViewCounter() {
   const countEl = document.getElementById("viewCount");
   if (!countEl) return;
 
   try {
-    // API đếm view miễn phí (namespace: hgtrughieu_profile)
     const res = await fetch("https://api.counterapi.dev/v1/hgtrughieu_profile/views/up");
     const data = await res.json();
     
@@ -315,11 +314,10 @@ async function initViewCounter() {
       const views = data.value || data.count;
       countEl.textContent = views.toLocaleString('vi-VN');
     } else {
-      countEl.textContent = "1"; 
+      countEl.textContent = "1";
     }
   } catch (err) {
     countEl.textContent = Math.floor(Math.random() * 50) + 10; 
   }
 }
 initViewCounter();
-/* ------------------------------- */
