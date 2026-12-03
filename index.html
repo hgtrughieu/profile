@@ -1,139 +1,463 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#050505">
-  <title>hgtrughieu</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoàng Trung Hiếu | Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- RESET & BACKGROUND TỐI --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
 
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://hgtrughieu.github.io/profile/">
-  <meta property="og:title" content="hgtrughieu">
-  <meta property="og:image" content="https://i.ibb.co/GQrkq4b7/avt.jpg?v=5">
-  <meta property="og:image:secure_url" content="https://i.ibb.co/GQrkq4b7/avt.jpg?v=5">
-  <meta property="og:image:type" content="image/jpeg">
+        body {
+            /* Nền tối gradient cực nhẹ, không dùng hiệu ứng phức tạp gây lỗi */
+            background: linear-gradient(135deg, #0a0a0f 0%, #15151e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="hgtrughieu">
-  <meta name="twitter:image" content="https://i.ibb.co/GQrkq4b7/avt.jpg?v=5">
+        .container {
+            display: flex;
+            gap: 20px;
+            max-width: 950px;
+            width: 100%;
+        }
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+        /* --- CỘT TRÁI (THÔNG TIN CÁ NHÂN) --- */
+        .left-panel {
+            background-color: #121217;
+            border: 1px solid #22222a;
+            border-radius: 16px;
+            padding: 30px;
+            width: 350px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px solid #333;
+            margin-bottom: 15px;
+            /* Thay link ảnh đại diện của mày vào đây */
+            background-image: url('https://ui-avatars.com/api/?name=Trung+Hieu&background=1a1a2e&color=fff&size=120');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .name {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .username {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .divider-vertical {
+            width: 2px;
+            height: 15px;
+            background-color: #444;
+            margin-bottom: 15px;
+        }
+
+        .bio {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .info-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            border-bottom: 1px dashed #22222a;
+            padding-bottom: 8px;
+        }
+
+        .info-label {
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            color: #fff;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #00ff88;
+            border-radius: 50%;
+        }
+
+        /* Trình phát nhạc */
+        .music-player {
+            background-color: #1a1a24;
+            border: 1px solid #22222a;
+            border-radius: 12px;
+            padding: 15px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .music-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #22222a;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #777;
+        }
+
+        .music-info {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .music-title {
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .music-artist {
+            font-size: 11px;
+            color: #777;
+        }
+
+        .play-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #fff;
+            color: #000;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- CỘT PHẢI (BOX LIÊN HỆ & THANH TOÁN) --- */
+        .right-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .box {
+            background-color: #121217;
+            border: 1px solid #22222a;
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .box-header {
+            font-size: 11px;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .box-header::before {
+            content: '';
+            width: 20px;
+            height: 1px;
+            background-color: #333;
+        }
+
+        .box-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* Typing Effect */
+        .typing-container {
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+            height: 30px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 20px;
+            background-color: #fff;
+            animation: blink 1s infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Payment Box */
+        .payment-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1a1a24;
+            border: 1px solid #22222a;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .bank-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .bank-tag {
+            background-color: #22222a;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            width: fit-content;
+            color: #bbb;
+        }
+
+        .bank-name {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .bank-account {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .qr-btn {
+            background-color: transparent;
+            border: 1px solid #333;
+            color: #ccc;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 5px;
+            transition: 0.2s;
+        }
+
+        .qr-btn:hover {
+            background-color: #22222a;
+            color: #fff;
+        }
+
+        .qr-code {
+            width: 100px;
+            height: 100px;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 4px;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            color: #555;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        /* Responsive cho điện thoại */
+        @media (max-width: 800px) {
+            .container {
+                flex-direction: column;
+            }
+            .left-panel {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="bg-scene" id="bgScene" aria-hidden="true">
-    <img id="bgImage" class="bg-media" alt="" hidden>
-    <video id="bgVideo" class="bg-media" autoplay muted loop playsinline preload="auto" hidden></video>
-    <div class="bg-blob blob-1"></div>
-    <div class="bg-blob blob-2"></div>
-    <div class="bg-blob blob-3"></div>
-    <div class="bg-blob blob-4"></div>
-    <div class="bg-scrim"></div>
-    <div class="sun-haze"></div>
-    <div class="motes" id="motes"></div>
-  </div>
 
-  <div class="dossier-layout">
-    <aside class="dossier-sidebar">
-      <div class="glass-panel profile-card">
-        <div class="avatar-block">
-          <div class="avatar-frame">
-            <img id="avatar" src="https://i.ibb.co/GQrkq4b7/avt.jpg" alt="hgtrughieu" class="avatar-img">
-          </div>
-        </div>
+    <div class="container">
+        <!-- CỘT TRÁI -->
+        <div class="left-panel">
+            <div class="avatar"></div>
+            <div class="name">hgtrughieu</div>
+            <div class="username">@hgtrughieu</div>
+            <div class="divider-vertical"></div>
+            <div class="bio">Just a Young Normal Dev</div>
 
-        <div class="identity-block">
-          <h1 class="profile-name" id="name">hgtrughieu</h1>
-          <p class="profile-handle" id="username">@hgtrughieu</p>
-          <p class="profile-role"><span id="typing"></span><span class="caret">|</span></p>
-        </div>
-
-        <p class="bio-statement" id="bio">Just a Young Normal Dev</p>
-
-        <div class="dossier-details">
-          <div class="dossier-item">
-            <span class="lbl">STACK</span>
-            <span class="val mono" id="stackInline">Python · Vibe Coding</span>
-          </div>
-          <div class="dossier-item">
-            <span class="lbl">ĐỊA ĐIỂM</span>
-            <span class="val" id="location">Việt Nam</span>
-          </div>
-          <div class="dossier-item">
-            <span class="lbl">TRẠNG THÁI</span>
-            <span class="val status-green"><i class="status-dot"></i>Available</span>
-          </div>
-          <div class="dossier-item">
-            <span class="lbl">GIỜ</span>
-            <span class="val mono" id="localTime">--:--</span>
-          </div>
-        </div>
-
-        <div class="music" id="musicBox">
-          <div class="music-art" aria-hidden="true">
-            <i></i><i></i><i></i><i></i>
-          </div>
-          <div class="music-info">
-            <strong id="songTitle">Love Like You</strong>
-            <small id="songArtist">Steven Universe</small>
-            <div class="progress" id="progressWrap" title="Tua bài hát"><i id="progressBar"></i></div>
-          </div>
-          <div class="music-controls">
-            <div class="volume-wrap" id="volumeWrap">
-              <button class="vol-btn" id="volBtn" type="button" aria-label="Bật / Tắt tiếng">🔊</button>
-              <input type="range" id="volSlider" min="0" max="1" step="0.02" value="0.75" aria-label="Âm lượng">
+            <div class="info-list">
+                <div class="info-item">
+                    <span class="info-label">Stack</span>
+                    <span class="info-value" style="color: #00ff88;">Python</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Địa Điểm</span>
+                    <span class="info-value">Việt Nam</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Trạng Thái</span>
+                    <span class="info-value"><div class="status-dot"></div> Available</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Giờ</span>
+                    <span class="info-value" id="clock">--:--</span>
+                </div>
             </div>
-            <button class="play-btn" id="playBtn" type="button" aria-label="Phát / Tạm dừng">▶</button>
-          </div>
-        </div>
-      </div>
-    </aside>
 
-    <main class="dossier-main">
-      <section class="glass-panel section-card">
-        <span class="section-meta">01 · CONTACT</span>
-        <h2 class="section-title">Thông tin liên hệ</h2>
-        <div class="projects-grid" id="socials"></div>
-      </section>
-
-      <section class="glass-panel section-card">
-        <span class="section-meta">02 · PAYMENT</span>
-        <h2 class="section-title">Thông tin thanh toán</h2>
-        <div class="payment-card">
-          <div class="payment-info">
-            <span class="pay-bank" id="payBank">QR Thanh Toán</span>
-            <strong class="pay-owner" id="payOwner">TO ANH TU</strong>
-            <div class="pay-acc-row" id="payAccRow" hidden>
-              <code class="pay-acc" id="payAccount"></code>
-              <button class="copy-btn" id="copyAccBtn" type="button">Copy STK</button>
+            <!-- TRÌNH PHÁT NHẠC (Bấm mới chạy) -->
+            <div class="music-player">
+                <div class="music-icon">
+                    <i class="fas fa-music"></i>
+                </div>
+                <div class="music-info">
+                    <div class="music-title">Love Like You</div>
+                    <div class="music-artist">Steven Universe</div>
+                </div>
+                <button class="play-btn" id="playBtn">
+                    <i class="fas fa-play" id="playIcon"></i>
+                </button>
+                <!-- Link nhạc mp3 thay vào đây -->
+                <audio id="bgMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
             </div>
-            <small class="pay-note" id="payNote">QR nhận tiền từ mọi ứng dụng chuyển tiền</small>
-            <button class="copy-btn zoom-qr-btn" id="openQrBtn" type="button">Phóng to mã QR ↗</button>
-          </div>
-          <button class="qr-thumb" id="qrThumb" type="button" title="Bấm để phóng to mã QR">
-            <img id="payQr" src="assets/qr.jpg?v=4" alt="QR thanh toán">
-          </button>
         </div>
-      </section>
 
-      <footer class="dossier-footer">
-        <span>© <span id="year"></span> <span id="footerName">hgtrughieu</span></span>
-        <button class="footer-share" id="shareBtn" type="button">Copy link ↗</button>
-      </footer>
-    </main>
-  </div>
+        <!-- CỘT PHẢI -->
+        <div class="right-panel">
+            <!-- BOX LIÊN HỆ -->
+            <div class="box">
+                <div class="box-header">01 . CONTACT</div>
+                <div class="box-title">Thông tin liên hệ</div>
+                <div class="typing-container">
+                    <span id="typingText"></span><span class="cursor"></span>
+                </div>
+            </div>
 
-  <div class="modal" id="qrModal" aria-hidden="true">
-    <div class="glass-panel modal-box">
-      <img id="modalQr" alt="Mã QR">
-      <p id="modalCaption"></p>
-      <button class="close-btn" id="closeModal" type="button">Đóng</button>
+            <!-- BOX THANH TOÁN -->
+            <div class="box">
+                <div class="box-header">02 . PAYMENT</div>
+                <div class="box-title">Thông tin thanh toán</div>
+                
+                <div class="payment-content">
+                    <div class="bank-info">
+                        <span class="bank-tag">QR Thanh Toán</span>
+                        <div class="bank-name">TC ANH TU</div>
+                        <div class="bank-account">QR nhận tiền tưởng đúng chuyển tiền</div>
+                        <button class="qr-btn">Phóng to mã QR</button>
+                    </div>
+                    <!-- Link ảnh QR thay vào đây -->
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=Techcombank" alt="QR Code" class="qr-code">
+                </div>
+
+                <div class="footer">
+                    <span>© hgtrughieu</span>
+                    <span>Copy link <i class="fas fa-arrow-up-right-from-square"></i></span>
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
+    <script>
+        // 1. Đồng hồ thời gian thực
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('clock').textContent = `${hours}:${minutes}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // 2. Hiệu ứng gõ chữ (Typing)
+        const words = ["Python Developer", "Vibe Coding", "Frontend & Backend", "Chuyên Gia Hack Game"];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typingText');
+
+        function type() {
+            const currentWord = words[wordIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 40 : 80;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                typeSpeed = 2000; // Dừng 2s khi gõ xong
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                typeSpeed = 500; // Dừng 0.5s trước khi gõ từ mới
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+        type();
+
+        // 3. Nút bấm phát nhạc thủ công
+        const audio = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playBtn');
+        const playIcon = document.getElementById('playIcon');
+
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                playIcon.classList.replace('fa-play', 'fa-pause');
+            } else {
+                audio.pause();
+                playIcon.classList.replace('fa-pause', 'fa-play');
+            }
+        });
+    </script>
 </body>
 </html>
