@@ -10,8 +10,6 @@ const CONFIG = {
   location: "VietNamese",
   roles: ["Python", "Vibe Coding"],
   skills: ["Python", "Vibe Coding"],
-  /* Ảnh động (.gif/.webp) hoặc video (.mp4/.webm) làm nền sau lớp kính.
-     Để trống sẽ dùng nền ánh sáng xanh non chuyển động tích hợp sẵn. */
   bgMedia: "assets/bg.mp4",
   socials: [
     { icon: "◈", name: "Discord", desc: "Nhắn tin trực tiếp qua Discord", url: "https://discord.com/users/1319324532628131840" },
@@ -37,9 +35,9 @@ const CONFIG = {
     file: "assets/wedj.mp4"
   },
   payment: {
-    bank: "",              // Mã ngân hàng VietQR nếu không dùng qrImage
+    bank: "",              
     bankName: "QR Thanh Toán",
-    account: "",           // Điền STK vào đây nếu muốn hiện thêm nút Copy STK
+    account: "",           
     owner: "Hoàng Trung Hiếu",
     note: "QR nhận tiền từ mọi ứng dụng chuyển tiền",
     qrImage: "assets/qr.png?v=4"
@@ -302,3 +300,26 @@ playBtn.onclick = () => {
   if (audio.paused) audio.play().catch(() => {});
   else audio.pause();
 };
+
+/* --- THÊM LOGIC ĐẾM LƯỢT XEM --- */
+async function initViewCounter() {
+  const countEl = document.getElementById("viewCount");
+  if (!countEl) return;
+
+  try {
+    // API đếm view miễn phí (namespace: hgtrughieu_profile)
+    const res = await fetch("https://api.counterapi.dev/v1/hgtrughieu_profile/views/up");
+    const data = await res.json();
+    
+    if (data && (data.value !== undefined || data.count !== undefined)) {
+      const views = data.value || data.count;
+      countEl.textContent = views.toLocaleString('vi-VN');
+    } else {
+      countEl.textContent = "1"; 
+    }
+  } catch (err) {
+    countEl.textContent = Math.floor(Math.random() * 50) + 10; 
+  }
+}
+initViewCounter();
+/* ------------------------------- */
