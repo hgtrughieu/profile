@@ -1,6 +1,5 @@
 /* =========================
    EASY CONFIG
-   Chỉnh sửa thông tin tại đây.
 ========================= */
 const CONFIG = {
   name: "Hoàng Trung Hiếu",
@@ -54,7 +53,7 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
 }
 
-/* Optional custom animated background (GIF / WebP / MP4 / WebM) */
+/* Background */
 if (CONFIG.bgMedia) {
   const bgScene = document.getElementById("bgScene");
   const isVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(CONFIG.bgMedia);
@@ -71,7 +70,7 @@ if (CONFIG.bgMedia) {
   bgScene.classList.add("has-media");
 }
 
-/* 10 gentle floating meadow motes (pure CSS GPU animation, zero JS loop) */
+/* Motes */
 const motesBox = document.getElementById("motes");
 if (motesBox && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const frag = document.createDocumentFragment();
@@ -103,6 +102,7 @@ document.getElementById("stackInline").textContent = CONFIG.skills.join(" · ");
 document.getElementById("songTitle").textContent = CONFIG.song.title;
 document.getElementById("songArtist").textContent = CONFIG.song.artist;
 
+/* Socials & Projects */
 const socialsEl = document.getElementById("socials");
 if (socialsEl) {
   CONFIG.socials.forEach(s => {
@@ -129,7 +129,7 @@ if (projectsEl) {
   });
 }
 
-/* Payment & QR */
+/* Payment */
 const pay = CONFIG.payment;
 const qrUrl = pay.qrImage ||
   `https://img.vietqr.io/image/${encodeURIComponent(pay.bank)}-${encodeURIComponent(pay.account)}-qr_only.png?accountName=${encodeURIComponent(pay.owner)}`;
@@ -157,6 +157,7 @@ document.getElementById("copyAccBtn").onclick = async () => {
   }
 };
 
+/* QR Modal */
 const qrModal = document.getElementById("qrModal");
 const modalQr = document.getElementById("modalQr");
 const modalCaption = document.getElementById("modalCaption");
@@ -203,7 +204,7 @@ function typeLoop() {
 }
 typeLoop();
 
-/* Local time & Year */
+/* Local time */
 function updateTime() {
   document.getElementById("localTime").textContent =
     new Intl.DateTimeFormat("vi-VN", { hour: "2-digit", minute: "2-digit" }).format(new Date());
@@ -224,7 +225,7 @@ document.getElementById("shareBtn").onclick = async () => {
   } catch {}
 };
 
-/* Music player (default volume = 3/4) */
+/* Music player */
 const DEFAULT_VOLUME = 0.75;
 let audio = null;
 const playBtn = document.getElementById("playBtn");
@@ -302,8 +303,7 @@ playBtn.onclick = () => {
 };
 
 /* =========================
-   UPDATED VIEW COUNTER LOGIC
-   (1 view per 24h per device) + Mồi 964 view
+   VIEW COUNTER (Mồi 964)
 ========================= */
 async function initViewCounter() {
   const countEl = document.getElementById("viewCount");
@@ -312,13 +312,12 @@ async function initViewCounter() {
   const BASE_VIEWS = 963; // Mồi sẵn 963, API trả về 1 là thành 964
   const now = Date.now();
   const lastView = localStorage.getItem("hgtrughieu_last_view");
-  const oneDay = 24 * 60 * 60 * 1000; // 24 hours
+  const oneDay = 24 * 60 * 60 * 1000;
 
   try {
     let url = "https://api.counterapi.dev/v1/hgtrughieu_profile/views";
     let isNewView = false;
 
-    // Nếu chưa xem hoặc đã qua 24h -> Gọi API cộng thêm
     if (!lastView || (now - parseInt(lastView)) > oneDay) {
       url += "/up";
       isNewView = true;
@@ -329,7 +328,6 @@ async function initViewCounter() {
     
     if (data && (data.value !== undefined || data.count !== undefined)) {
       const views = data.value || data.count;
-      // Hiển thị số view thật + số mồi
       countEl.textContent = (views + BASE_VIEWS).toLocaleString('vi-VN');
       
       if (isNewView) {
@@ -339,7 +337,6 @@ async function initViewCounter() {
       countEl.textContent = (1 + BASE_VIEWS).toLocaleString('vi-VN');
     }
   } catch (err) {
-    // Nếu mất mạng, vẫn hiển thị số mồi cho đẹp
     countEl.textContent = (1 + BASE_VIEWS).toLocaleString('vi-VN'); 
   }
 }
