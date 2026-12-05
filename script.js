@@ -303,7 +303,7 @@ playBtn.onclick = () => {
 };
 
 /* =========================
-   VIEW COUNTER (Mồi 964)
+   UPDATED VIEW COUNTER LOGIC (Dùng Abacus API)
 ========================= */
 async function initViewCounter() {
   const countEl = document.getElementById("viewCount");
@@ -312,22 +312,26 @@ async function initViewCounter() {
   const BASE_VIEWS = 963; // Mồi sẵn 963, API trả về 1 là thành 964
   const now = Date.now();
   const lastView = localStorage.getItem("hgtrughieu_last_view");
-  const oneDay = 24 * 60 * 60 * 1000;
+  const oneDay = 24 * 60 * 60 * 1000; // 24 hours
 
   try {
-    let url = "https://api.counterapi.dev/v1/hgtrughieu_profile/views";
+    let url = "";
     let isNewView = false;
 
+    // Abacus API: Dùng /hit để cộng 1, /get để chỉ lấy số
     if (!lastView || (now - parseInt(lastView)) > oneDay) {
-      url += "/up";
+      url = "https://abacus.jasoncameron.dev/hit/hgtrughieu_profile/views";
       isNewView = true;
+    } else {
+      url = "https://abacus.jasoncameron.dev/get/hgtrughieu_profile/views";
     }
 
     const res = await fetch(url);
     const data = await res.json();
     
-    if (data && (data.value !== undefined || data.count !== undefined)) {
-      const views = data.value || data.count;
+    // Abacus trả về object { value: 123 }
+    if (data && data.value !== undefined) {
+      const views = data.value;
       countEl.textContent = (views + BASE_VIEWS).toLocaleString('vi-VN');
       
       if (isNewView) {
@@ -337,6 +341,7 @@ async function initViewCounter() {
       countEl.textContent = (1 + BASE_VIEWS).toLocaleString('vi-VN');
     }
   } catch (err) {
+    // Nếu mất mạng, vẫn hiển thị số mồi cho đẹp
     countEl.textContent = (1 + BASE_VIEWS).toLocaleString('vi-VN'); 
   }
 }
